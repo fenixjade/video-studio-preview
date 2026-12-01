@@ -66,7 +66,7 @@
   .duimrij { display:flex; flex-wrap:wrap; gap:36px; align-items:flex-start; }
   .optie { display:flex; gap:22px; align-items:flex-start; }
   .optie h3 { font-size:17px; margin:0 0 8px; }
-  .groot { width:270px; aspect-ratio:9/16; object-fit:cover; border-radius:10px; display:block; }
+  .groot { width:300px; aspect-ratio:9/16; object-fit:cover; border-radius:10px; display:block; }
   .feed { width:393px; background:#0f0f0f; border-radius:34px; padding:22px 14px 26px; box-shadow:0 0 0 12px #000, 0 0 0 14px #3a3733; }
   .feed .kop { color:#fff; font-weight:700; font-size:17px; margin:0 0 10px; display:flex; gap:8px; align-items:center; }
   .feed .kop i { width:22px; height:22px; background:var(--red); border-radius:6px; display:block; }
@@ -92,7 +92,7 @@
 </header>
 <div class="leeg" id="leeg">Sleep een mp4 op deze pagina, of klik "Kies video".</div>
 <main id="rij"></main>
-<section class="duim" id="duim"><h2>Thumbnail</h2><p>Groot, en zoals hij in de Shorts-plank op de startpagina staat (bij benadering).</p><div class="duimrij" id="duimrij"></div></section>
+<section class="duim" id="duim"><h2>Thumbnail</h2><p>De versies naast elkaar.</p><div class="duimrij" id="duimrij"></div></section>
 <p class="uitleg">De Shorts-laag is bij benadering nagebouwd. Telefoonmaten in punten (zoals de telefoon ze zelf rekent). "Vullen" laat de video het scherm vullen en snijdt dan iets van de zijkanten af, zoals de app op de meeste telefoons doet; uitgezet zie je de hele video met zwarte randen. De groene stippellijn is het deel van het beeld dat níet onder knoppen, titel of navigatie valt. Geluid speelt alleen op de eerste telefoon.</p>
 
 <script>
@@ -211,12 +211,7 @@ if (q) {
 const TH = (new URLSearchParams(location.search).get('thumb') || '').split(',').filter(Boolean);
 if (TH.length) { document.getElementById('duim').classList.add('aan');
   const naam = p => p.split('/').pop().replace(/\.[a-z]+$/i, '').replace(/^.*thumb-/, 'Optie ').replace(/[<>&"]/g, '');
-  document.getElementById('duimrij').innerHTML = TH.map(p => `<div class="optie"><div><h3>${naam(p)}</h3><img class="groot" src="${p.replace(/"/g, '')}"></div>
-    <div class="feed"><div class="kop"><i></i>Shorts</div><div class="plank">
-      <div class="tegel"><img src="${p.replace(/"/g, '')}"><div class="t">${TITEL}</div><div class="w">1.2K views</div></div>
-      <div class="tegel"><div class="grijs"></div><div class="t">Another short in the feed</div><div class="w">48K views</div></div>
-      <div class="tegel"><div class="grijs"></div><div class="t">Another short</div><div class="w">3K views</div></div>
-      <div class="tegel"><div class="grijs"></div><div class="t">Another short</div><div class="w">910 views</div></div></div></div></div>`).join(''); }
+  document.getElementById('duimrij').innerHTML = TH.map(p => `<div><h3>${naam(p)}</h3><img class="groot" src="${p.replace(/"/g, '')}"></div>`).join(''); }  // versions side by side, no phone (Phuong 1 Dec)
 </script>
 </body>
 </html>
