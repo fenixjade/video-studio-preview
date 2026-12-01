@@ -22,6 +22,7 @@ const TABS = [
   { id: 'stijlen', naam: 'Stijlen', pad: 'state/stijlen.html', uitleg: 'Alle stijlen die de studio kan tekenen' },
   { id: 'stijlpaspoort', naam: 'Stijlpaspoort', pad: 'state/stijlpaspoort.html', uitleg: 'Waaruit een stijl bestaat, en de bouwstenen voor eigen stijlen' },
   { id: 'telefoon', naam: 'Telefoontest', pad: 'tools/telefoon-preview.html?v=../media/sixds-1080.mp4', uitleg: 'Een short bekijken op vier telefoons, met de Shorts-knoppen erover' },
+  { id: 'doornroosje', naam: 'Doornroosje', pad: 'media/sleeping-beauty-long-v12.mp4', uitleg: 'Sleeping Beauty, de lange versie v12 (9:07)' },
 ];
 const nav = document.querySelector('nav'), blad = document.getElementById('blad'), uitleg = document.getElementById('uitleg'), knoppen = {};
 const kies = (id) => { const t = TABS.find((x) => x.id === id) || TABS[0]; if (blad.dataset.id !== t.id) { blad.src = t.pad; blad.dataset.id = t.id; }
