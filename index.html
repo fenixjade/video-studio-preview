@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- De studio in één venster: tabbladen die de losse pagina's tonen. Openen: open state/studio.html
+     Een tabblad toevoegen: een regel in TABS hieronder. De pagina's zelf blijven losse bestanden en werken ook apart. -->
+<html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>video-studio</title>
+<style>
+:root{--bg:#F2EBE7;--ink:#032C35;--mid:#2A5C6A;--acc:#9E4733;--lijn:#d9cfc8}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,sans-serif}
+nav{display:flex;gap:6px;align-items:center;padding:10px 18px;background:var(--ink);flex-wrap:wrap}
+nav strong{color:#fff;font-size:17px;margin-right:14px;letter-spacing:.02em}
+nav button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:8px 18px;background:transparent;color:#cfe0e3;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.12)}nav button.aan{background:var(--bg);color:var(--ink);font-weight:600}
+nav span{margin-left:auto;color:#9fbcc2;font-size:14px}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}
+</style>
+<nav><strong>video-studio</strong><span id="uitleg"></span></nav>
+<iframe id="blad" allow="clipboard-write; autoplay" title="studio"></iframe>
+<script>
+const TABS = [
+  { id: 'stand', naam: 'Stand', pad: 'state/stand.html', uitleg: 'Waar de studio nu staat: wat werkt, wat loopt en wat op jou wacht' },
+  { id: 'regietafel', naam: 'Regietafel', pad: 'state/regietafel.html', uitleg: 'Per productie de stappen en wat er op jou wacht' },
+  { id: 'regie', naam: 'Regie', pad: 'lab/code-animatie/regie/regie.html?video=dag1&stijl=bauhaus', uitleg: 'Het regiescript per shot, met voorvertoning' },
+  { id: 'stijlen', naam: 'Stijlen', pad: 'state/stijlen.html', uitleg: 'Alle stijlen die de studio kan tekenen' },
+  { id: 'stijlpaspoort', naam: 'Stijlpaspoort', pad: 'state/stijlpaspoort.html', uitleg: 'Waaruit een stijl bestaat, en de bouwstenen voor eigen stijlen' },
+  { id: 'telefoon', naam: 'Telefoontest', pad: 'tools/telefoon-preview.html', uitleg: 'Een short bekijken op vier telefoons, met de Shorts-knoppen erover' },
+];
+const nav = document.querySelector('nav'), blad = document.getElementById('blad'), uitleg = document.getElementById('uitleg'), knoppen = {};
+const kies = (id) => { const t = TABS.find((x) => x.id === id) || TABS[0]; if (blad.dataset.id !== t.id) { blad.src = t.pad; blad.dataset.id = t.id; }
+  Object.keys(knoppen).forEach((k) => knoppen[k].classList.toggle('aan', k === t.id)); uitleg.textContent = t.uitleg; document.title = 'video-studio · ' + t.naam;
+  try { localStorage.setItem('studio-tab', t.id); } catch (e) {} if (location.hash.slice(1) !== t.id) history.replaceState(null, '', '#' + t.id); };
+TABS.forEach((t) => { const b = document.createElement('button'); b.textContent = t.naam; b.onclick = () => kies(t.id); nav.insertBefore(b, uitleg); knoppen[t.id] = b; });
+let begin = location.hash.slice(1); if (!begin) { try { begin = localStorage.getItem('studio-tab'); } catch (e) {} }
+kies(begin); window.onhashchange = () => kies(location.hash.slice(1));
+</script></html>

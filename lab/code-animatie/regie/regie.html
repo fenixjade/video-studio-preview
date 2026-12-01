@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Regiepagina: het regiescript leesbaar, shot voor shot, met een levende voorvertoning. Openen: regie.html?video=dag1&stijl=bauhaus (of sumi).
+     Leest <video>/woorden.js en <video>/regie.js; verandert zelf niets aan het script. Opmerkingen bewaart de browser; "Kopieer voor Claude" zet ze op het klembord. -->
+<html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Regie</title>
+<style>
+:root{--bg:#F2EBE7;--ink:#032C35;--mid:#2A5C6A;--acc:#9E4733;--kaart:#fff;--lijn:#d9cfc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif}
+header{padding:22px 28px 6px}h1{font-size:26px;margin:0 0 4px}header p{margin:0;color:var(--mid);max-width:80ch}
+main{display:grid;grid-template-columns:392px 1fr;gap:26px;padding:16px 28px 60px;align-items:start}
+#kijk{position:sticky;top:14px}canvas{width:360px;height:640px;display:block;border-radius:10px;background:#111;box-shadow:0 2px 8px rgba(3,44,53,.25)}
+.balk{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}button{font:inherit;font-size:15px;border:1px solid var(--lijn);background:var(--kaart);color:var(--ink);border-radius:999px;padding:7px 15px;cursor:pointer}
+button.aan{background:var(--ink);color:#fff;border-color:var(--ink)}button.hoofd{background:var(--acc);color:#fff;border-color:var(--acc)}#tijd{font-variant-numeric:tabular-nums;color:var(--mid);font-size:15px}
+#som{margin:12px 0 0;font-size:15px;color:var(--mid)}
+.tafereel{margin:22px 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.shot{background:var(--kaart);border-radius:10px;padding:14px 16px;margin:0 0 10px;border-left:6px solid var(--lijn);cursor:pointer;box-shadow:0 1px 3px rgba(3,44,53,.1)}
+.shot.nu{border-left-color:var(--acc)}.kop{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.nr{font-weight:700;font-size:18px}.tk{color:var(--mid);font-size:15px;font-variant-numeric:tabular-nums}
+.kader{font-size:14px;font-weight:600;border-radius:999px;padding:2px 11px;background:#e7eef0}.kader.dichtbij{background:#f3e3c9}.kader.detail{background:#f1d3cb}
+.zin{font-size:19px;margin:6px 0 8px;font-weight:600}.rij{font-size:15px;margin:2px 0}.rij b{color:var(--mid);font-weight:600}
+textarea{width:100%;margin-top:10px;font:inherit;font-size:15px;border:1px solid var(--lijn);border-radius:8px;padding:8px 10px;min-height:44px;resize:vertical}
+.lang{color:var(--acc);font-weight:600}
+</style>
+<header><h1>Regie · <span id="titel"></span></h1><p>Elk blok is één shot: wat je zegt, wat er te zien is en hoe de camera staat. Klik op een shot om het links te zien. Schrijf erbij wat anders moet en klik op "Kopieer voor Claude".</p></header>
+<main><div id="kijk"><canvas id="c" width="720" height="1280"></canvas>
+<div class="balk"><button id="speel" class="hoofd">Speel</button><span id="tijd"></span></div>
+<div class="balk" id="stijlen"></div>
+<div class="balk"><button id="kopieer" class="hoofd">Kopieer voor Claude</button><span id="gekopieerd" style="font-size:15px;color:var(--mid)"></span></div>
+<p id="som"></p><audio id="a" preload="auto"></audio></div>
+<div id="lijst"></div></main>
+<script>
+const Q = new URLSearchParams(location.search), video = Q.get('video') || 'dag1', stijl = Q.get('stijl') || 'bauhaus', STIJLEN = ['bauhaus', 'sumi'];
+const laad = (src) => new Promise((ok, fout) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => fout(new Error('kan ' + src + ' niet laden')); document.head.appendChild(s); });
+const WAT = { tekst: (e) => `tekst “${e.t}”`, label: (e) => `label “${e.t}”`, zon: () => 'zon', grond: () => 'grondlijn', figuur: (e) => (e.loop ? 'figuur (gaat lopen)' : e.spring ? 'figuur (springt)' : 'figuur'),
+  gebouw: (e) => `gebouw “${e.label}”`, kruis: () => 'kruis erdoor', ring: () => 'ring eromheen', vraag: () => 'groot vraagteken', baan: (e) => (e.open ? 'baan met een open eind' : 'baan'), munten: (e) => `${e.n} munten vallen bij elkaar`,
+  maanden: (e) => `${e.n} maanden op een rij`, getal: (e) => `getal telt op tot € ${e.tot.toLocaleString('nl-NL')}`, band: (e) => `band die in ${e.delen} stukken wordt gesneden`, berg: () => 'berg', vreugde: () => 'vreugde (stralen of vogels)',
+  onbekend: () => 'het onbekende (vraagtekens of mist)', stenen: (e) => `runway van ${e.n} blokken`, streep: () => 'één lange streep met een punt' };
+const kaderWoord = (z) => (z < 1.15 ? 'wijd' : z < 1.65 ? 'dichtbij' : 'detail');
+const beweging = (s) => { if (!s.naar) return 'kruipt een klein beetje naar voren'; const dx = s.naar.op[0] - s.kader.op[0], dy = s.naar.op[1] - s.kader.op[1], dz = s.naar.zoom - s.kader.zoom, w = [];
+  if (Math.abs(dx) > 20) w.push(dx > 0 ? 'rijdt mee naar rechts' : 'rijdt mee naar links'); if (Math.abs(dy) > 20) w.push(dy > 0 ? 'zakt' : 'kantelt omhoog'); if (Math.abs(dz) > 0.08) w.push(dz > 0 ? 'gaat langzaam naar voren' : 'trekt zich terug'); return w.join(' en ') || 'staat stil'; };
+(async () => {
+  for (const f of ['../atlas2d/lib/harness.js', `stijlen/${stijl}-kit.js`, `stijlen/${stijl}.js`, `${video}/woorden.js`, `${video}/regie.js`]) await laad(f);
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = STIJL.lettertypen; document.head.appendChild(l); await new Promise((ok) => { l.onload = ok; l.onerror = ok; });
+  await Promise.all(STIJL.fonts.map((f) => document.fonts.load(f, 'AaZz09€éè?'))).catch(() => {}); await laad('motor.js');
+  const S = window.SHOTLIJST, D = window.DUUR, W = window.WOORDEN, cv = document.getElementById('c'), ctx = cv.getContext('2d', { willReadFrequently: true }), au = document.getElementById('a'); au.src = '../../../' + REGIE.stem;
+  document.getElementById('titel').textContent = REGIE.kop.join(' · '); document.title = 'Regie · ' + REGIE.kop.join(' · ');
+  const sleutel = 'regie-opmerkingen-' + video; let opm = {}; try { opm = JSON.parse(localStorage.getItem(sleutel) || '{}'); } catch (e) {}
+  const teken = (t) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none'; ctx.clearRect(0, 0, 720, 1280); ctx.save(); window.teken(ctx, t); ctx.restore(); };
+  const lijst = document.getElementById('lijst'); let vorig = null; const kaarten = [];
+  S.forEach((s, i) => {
+    const eind = i + 1 < S.length ? S[i + 1].a : D, duur = eind - s.a, zin = W.filter((w) => w[1] >= s.a - 0.01 && w[1] < eind - 0.01).map((w) => w[0]).join(' ');
+    const E = REGIE.taferelen[s.tafereel], nieuw = E.filter((e) => e.a >= s.a - 0.01 && e.a < eind - 0.01 && e.a < e.z), al = E.filter((e) => e.a < s.a - 0.01 && e.z > s.a);
+    if (s.tafereel !== vorig) { const h = document.createElement('div'); h.className = 'tafereel'; h.textContent = 'Tafereel: ' + s.tafereel; lijst.appendChild(h); vorig = s.tafereel; }
+    const k = kaderWoord(s.kader.zoom), d = document.createElement('div'); d.className = 'shot';
+    d.innerHTML = `<div class="kop"><span class="nr">Shot ${i + 1}</span><span class="tk">${s.a.toFixed(1)} s · duurt ${duur.toFixed(1)} s${duur > 3.2 ? ' <span class="lang">(lang)</span>' : ''}</span><span class="kader ${k}">${k}</span></div>
+      <div class="zin">${zin ? '“' + zin + '”' : '(geen woorden)'}</div>
+      <div class="rij"><b>Komt in beeld:</b> ${nieuw.map((e) => WAT[e.wat](e)).join(', ') || 'niets nieuws'}</div>
+      ${al.length ? `<div class="rij"><b>Staat er al:</b> ${al.map((e) => WAT[e.wat](e)).join(', ')}</div>` : ''}
+      <div class="rij"><b>Camera:</b> ${k}, ${beweging(s)}</div>`;
+    const ta = document.createElement('textarea'); ta.placeholder = 'Wat moet hier anders?'; ta.value = opm[i + 1] || ''; ta.onclick = (ev) => ev.stopPropagation();
+    ta.oninput = () => { if (ta.value.trim()) opm[i + 1] = ta.value; else delete opm[i + 1]; try { localStorage.setItem(sleutel, JSON.stringify(opm)); } catch (e) {} };
+    d.appendChild(ta); d.onclick = () => { t = Math.min(eind - 0.05, s.a + Math.min(duur * 0.8, 1.6)); au.currentTime = s.a; toon(); if (aan) au.play(); }; lijst.appendChild(d); kaarten.push([s.a, eind, d]);
+  });
+  const lang = S.filter((s, i) => (i + 1 < S.length ? S[i + 1].a : D) - s.a > 3.2).length;
+  document.getElementById('som').textContent = `${S.length} shots in ${D} s, gemiddeld ${(D / S.length).toFixed(1)} s per shot. ${lang} shots duren langer dan 3,2 s.`;
+  let t = 0.6, aan = false; const tijd = document.getElementById('tijd'), knop = document.getElementById('speel');
+  const toon = () => { teken(t); tijd.textContent = t.toFixed(1) + ' / ' + D + ' s'; kaarten.forEach(([a, b, d]) => d.classList.toggle('nu', t >= a && t < b)); };
+  const lus = () => { if (aan) { t = au.currentTime; if (t >= D - 0.05 || au.ended) { aan = false; au.pause(); knop.textContent = 'Speel'; } toon(); } requestAnimationFrame(lus); };
+  knop.onclick = () => { aan = !aan; knop.textContent = aan ? 'Pauze' : 'Speel'; if (aan) { au.currentTime = t; au.play(); } else au.pause(); };
+  STIJLEN.forEach((n) => { const b = document.createElement('button'); b.textContent = 'Stijl: ' + n; if (n === stijl) b.className = 'aan'; b.onclick = () => { location.search = '?video=' + video + '&stijl=' + n; }; document.getElementById('stijlen').appendChild(b); });
+  document.getElementById('kopieer').onclick = async () => { const r = Object.keys(opm).sort((a, b) => a - b).map((n) => `Shot ${n} (${S[n - 1].a.toFixed(1)} s, tafereel ${S[n - 1].tafereel}): ${opm[n]}`);
+    const tekst = r.length ? `Regie ${video}, mijn opmerkingen:\n` + r.join('\n') : ''; const uit = document.getElementById('gekopieerd'); if (!tekst) { uit.textContent = 'Nog geen opmerkingen.'; return; }
+    try { await navigator.clipboard.writeText(tekst); uit.textContent = r.length + ' opmerking(en) gekopieerd; plak ze in het gesprek.'; } catch (e) { uit.textContent = 'Kopiëren lukte niet.'; } };
+  toon(); requestAnimationFrame(lus); window.__klaar = true;
+})().catch((e) => { document.body.insertAdjacentHTML('beforeend', '<pre style="padding:28px;color:#9E4733;font-size:15px">' + String(e && e.stack || e) + '</pre>'); });
+</script></html>

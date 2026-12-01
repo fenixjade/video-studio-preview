@@ -1,0 +1,243 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stijlpaspoort · video-studio</title><style>
+:root{--bg:#F2EBE7;--ink:#032C35;--mid:#2A5C6A;--acc:#9E4733;--salie:#D7E5E2;--kaart:#fff;--lijn:#d9cfc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
+header{padding:36px 28px 8px;max-width:1500px;margin:auto}h1{font-size:30px;margin:0 0 6px}header p{margin:0 0 6px;color:var(--mid);max-width:78ch}
+nav{position:sticky;top:0;background:var(--bg);padding:12px 28px;border-bottom:1px solid var(--lijn);display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+nav a{font-size:15px;color:var(--ink);text-decoration:none;background:var(--kaart);border:1px solid var(--lijn);border-radius:999px;padding:6px 14px}
+section{max-width:1500px;margin:auto;padding:34px 28px 6px;scroll-margin-top:60px}@media(max-width:600px){section,header,footer{padding-left:16px;padding-right:16px}nav{padding:10px 16px}.g{grid-template-columns:1fr}}h2{font-size:24px;margin:0 0 4px}h3{font-size:18px;margin:0}
+.sub{margin:0 0 16px;color:var(--mid);max-width:84ch}
+button,select,input{font:inherit;color:inherit}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;align-items:start}
+.k{background:var(--kaart);border-radius:10px;box-shadow:0 1px 3px rgba(3,44,53,.12);padding:16px 18px}
+.nr{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-right:8px}
+.vr{font-weight:650;margin:10px 0 2px}.ul{margin:0 0 10px;color:var(--mid);font-size:15px}
+.merk{display:inline-block;font-size:14px;border-radius:999px;padding:1px 10px;margin-left:6px;background:var(--salie);vertical-align:middle;white-space:nowrap}
+.merk.a{background:#f4dfd6}.merk.bo{background:#dfe6f4}.merk.d3{background:var(--acc);color:#fff}.merk.d2{background:var(--mid);color:#fff}
+.rij{display:grid;grid-template-columns:1fr 34px;gap:2px 8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:5px 6px;cursor:pointer;font-size:15px}
+.rij:hover{background:var(--bg)}.rij b{text-align:right;font-variant-numeric:tabular-nums}
+.balk{grid-column:1/3;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;display:flex}.balk i{display:block;height:100%;background:var(--mid)}.balk i+i{background:var(--acc)}
+.leg{font-size:15px;color:var(--mid);margin:0 0 14px}.leg i{display:inline-block;width:22px;height:9px;border-radius:4px;background:var(--mid);margin:0 5px 0 0}.leg i.d{background:var(--acc);margin-left:14px}
+.balkje{padding:0 0 6px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.fil label{display:flex;flex-direction:column;font-size:14px;color:var(--mid);gap:2px}
+.fil select,.fil input{font-size:15px;padding:6px 8px;border:1px solid var(--lijn);border-radius:8px;background:var(--kaart);max-width:210px}
+.fil select.aan{border-color:var(--acc);box-shadow:0 0 0 2px #f4dfd6}
+.knop{font-size:15px;padding:7px 14px;border:1px solid var(--lijn);border-radius:999px;background:var(--kaart);cursor:pointer}.knop.aan{background:var(--ink);color:#fff;border-color:var(--ink)}.knop.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+#tel{position:sticky;top:57px;z-index:4;background:var(--bg);font-size:16px;font-weight:650;margin:0 0 16px;padding:10px 0;border-bottom:1px solid var(--lijn)}
+.st{background:var(--kaart);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(3,44,53,.12)}
+.st video,.st .leeg{width:100%;aspect-ratio:16/9;display:block;background:#0d1b1f;object-fit:contain}
+.st .leeg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;padding:20px;text-align:center}
+.st .in{padding:12px 14px 14px}.st p{margin:8px 0 0;font-size:15px}.st p b{color:var(--mid);font-weight:650}
+.stalen{display:flex;gap:4px;margin:8px 0 0}.stalen i{width:26px;height:18px;border-radius:4px;border:1px solid rgba(3,44,53,.18)}
+details{margin-top:10px;border-top:1px solid var(--lijn);padding-top:8px}summary{cursor:pointer;font-size:15px;font-weight:650;color:var(--mid)}
+.pr{display:grid;grid-template-columns:1fr auto;gap:4px 6px;align-items:center;padding:7px 0 3px;border-bottom:1px solid #f0e9e4;font-size:15px}
+.pr>span:first-child{color:var(--mid)}.pr>span:nth-child(2){grid-column:1/3;grid-row:2}
+.chip{display:inline-block;font-size:14px;line-height:1.35;border:1px solid var(--lijn);background:var(--bg);border-radius:8px;padding:2px 8px;margin:0 4px 4px 0;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--mid)}.chip.vast{cursor:default}
+.neem{font-size:14px;border:1px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:2px 8px;cursor:pointer;white-space:nowrap}.neem:hover{background:var(--salie)}
+.klein{font-size:14px;color:var(--mid);margin:8px 0 0}
+#mix{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 28px;z-index:9;display:none;max-height:42vh;overflow:auto}
+#mix h3{font-size:16px;margin:0 0 6px}#mix .m{display:inline-block;font-size:15px;background:rgba(255,255,255,.12);border-radius:8px;padding:3px 10px;margin:0 6px 6px 0}
+#mix .m button{background:none;border:0;color:#fff;cursor:pointer;font-size:16px;padding:0 0 0 6px}#mix .knop{color:var(--ink);margin-right:8px}
+table{border-collapse:collapse;width:100%;background:var(--kaart);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(3,44,53,.12)}
+td,th{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid #f0e9e4;font-size:16px}th{font-size:15px;color:var(--mid)}
+.stand{display:inline-block;font-size:14px;font-weight:650;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.stand.vast{background:var(--salie)}.stand.aanname{background:#fbeccb}.stand.ontbreekt{background:var(--acc);color:#fff}
+.beelden{display:flex;gap:10px;overflow-x:auto;padding:0 0 12px}.beelden img{height:210px;border-radius:8px;display:block}
+.kol{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start}
+.kol h3{margin-bottom:8px}.kol dl{margin:0}.kol dt{font-weight:650;margin-top:10px}.kol dd{margin:0;font-size:16px}
+footer{max-width:1500px;margin:auto;padding:34px 28px 140px;color:var(--mid);font-size:15px}footer p{max-width:90ch;margin:0 0 8px}
+</style>
+<header><h1>Stijlpaspoort</h1>
+<p>Een stijl is geen plaatje maar een vaste lijst keuzes. Deze pagina haalt die lijst uit de stijlen van de atlas en van Lemo-Opuscar en legt alle stijlen ernaast. Zo kun je zeggen: het papier van deze, de beweging van die.</p>
+<p id="stand"></p></header>
+<nav><a href="#paspoort">1 · Het paspoort</a><a href="#overzicht">2 · Alle stijlen</a><a href="#mijnfinn">3 · mijnfinn ingevuld</a><a href="#gereedschap">4 · Gereedschap</a><a href="#hoe">Hoe dit gemaakt is</a></nav>
+
+<section id="paspoort"><h2>1 · Het paspoort: de vragen die een stijl vastleggen</h2>
+<p class="sub">Beantwoord deze vragen en je hebt een stijl. Onder elke vraag staan de keuzes die in alle stijlen voorkomen, met hoe vaak. Klik op een keuze om alle stijlen met die keuze te zien.</p>
+<p class="leg" id="leg"></p>
+<div class="g" id="vragen"></div></section>
+
+<section id="overzicht"><h2>2 · Alle stijlen langs de vragen</h2>
+<p class="sub">Filter op één of meer keuzes. Klap bij een stijl het paspoort open om alle antwoorden te zien. Met "neem over" zet je een antwoord in je mix onderaan; die kun je kopiëren en in het gesprek plakken.</p>
+<div class="balkje"><div class="fil" id="fil"></div></div><p id="tel"></p>
+<div class="g" id="stijlen"></div></section>
+
+<section id="mijnfinn"><h2>3 · Het paspoort van mijnfinn, ingevuld</h2>
+<p class="sub" id="mfsub"></p>
+<div class="beelden" id="mfbeelden"></div><div class="stalen" id="mfstalen" style="margin:0 0 16px"></div>
+<table id="mftabel"></table>
+<h3 style="margin:26px 0 10px">Wat er nog ontbreekt om de stijl te kunnen bouwen</h3>
+<div class="g" id="mfmist"></div></section>
+
+<section id="gereedschap"><h2>4 · Gereedschap</h2>
+<p class="sub">Wat de stijlen met elkaar delen, wat elke stijl zelf moet meebrengen, en hoe dat past op de vorm waarin wij een stijl nu vastleggen.</p>
+<div class="kol" id="ger"></div></section>
+
+<footer id="hoe"></footer>
+<div id="mix"></div>
+<script src="stijlpaspoort-data.js"></script>
+<script>
+(function () {
+  var D = window.STIJLPASPOORT, $ = function (id) { return document.getElementById(id); };
+  if (!D) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:28px">Het bestand stijlpaspoort-data.js is niet gevonden. Het moet naast deze pagina staan.</p>'); return; }
+  function h(tag, attrs) {
+    var e = document.createElement(tag), i, k;
+    for (k in attrs || {}) { if (k === 'tekst') e.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') e[k] = attrs[k]; else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k]); }
+    for (i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null || c === false) continue; e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }
+    return e;
+  }
+  var V = D.vragen, S = D.stijlen, VQ = {}, LAB = {};
+  V.forEach(function (v) { VQ[v.id] = v; LAB[v.id] = {}; v.keuzes.forEach(function (k) { LAB[v.id][k.id] = k.label; }); });
+  var n2 = S.filter(function (s) { return s.dim === '2d'; }).length, n3 = S.length - n2;
+  var nAt = S.filter(function (s) { return s.bron !== 'opuscar'; }).length, nOp = S.length - nAt;
+  $('stand').textContent = 'Stand ' + D.bijgewerkt + '. ' + V.length + ' vragen, ' + S.length + ' stijlen (' + nAt + ' uit de atlas, ' + nOp + ' uit Lemo-Opuscar; ' + n2 + ' in 2D, ' + n3 + ' in 3D). De beelden en filmpjes staan op deze Mac en niet in git.';
+  $('leg').innerHTML = '<i></i>2D (' + n2 + ' stijlen)<i class="d"></i>3D (' + n3 + ' stijlen)';
+
+  // ---------- filter ----------
+  var F = { zoek: '', dim: '', bron: '', q: {} };
+  function past(s) {
+    if (F.dim && s.dim !== F.dim) return false;
+    if (F.bron && (s.bron || 'atlas') !== F.bron) return false;
+    if (F.zoek && (s.naam + ' ' + s.familie + ' ' + s.look).toLowerCase().indexOf(F.zoek) < 0) return false;
+    for (var q in F.q) if ((s.antwoorden[q] || []).indexOf(F.q[q]) < 0) return false;
+    return true;
+  }
+  function zetFilter(q, k, spring) { if (k) F.q[q] = k; else delete F.q[q]; toonFilter(); toon(); if (spring) $('overzicht').scrollIntoView(); }
+
+  // ---------- 1 paspoort met tellingen ----------
+  V.forEach(function (v, i) {
+    var kaart = h('div', { class: 'k' }, h('h3', null, h('span', { class: 'nr', tekst: String(i + 1) }), v.titel,
+      v.alleen3d ? h('span', { class: 'merk d3', tekst: 'alleen 3D' }) : null,
+      h('span', { class: 'merk' + (v.afleiding === 'auto' ? ' a' : ''), tekst: v.afleiding === 'auto' ? 'automatisch afgeleid' : 'met de hand ingevuld' })),
+      h('p', { class: 'vr', tekst: v.vraag }), h('p', { class: 'ul', tekst: v.uitleg + (v.soort === 'meer' ? ' Een stijl kan hier meer dan één antwoord hebben.' : '') }));
+    var tel = v.keuzes.map(function (k) {
+      var a = 0, b = 0; S.forEach(function (s) { if ((s.antwoorden[v.id] || []).indexOf(k.id) >= 0) { if (s.dim === '2d') a++; else b++; } });
+      return { k: k, a: a, b: b };
+    }).sort(function (x, y) { return (y.a + y.b) - (x.a + x.b); });
+    var max = Math.max.apply(null, tel.map(function (t) { return t.a + t.b; })) || 1;
+    tel.forEach(function (t) {
+      kaart.appendChild(h('button', { class: 'rij', title: 'Toon de stijlen met deze keuze', onclick: function () { zetFilter(v.id, t.k.id, true); } },
+        h('span', { tekst: t.k.label }), h('b', { tekst: String(t.a + t.b) }),
+        h('span', { class: 'balk' }, h('i', { style: 'width:' + (t.a / max * 100) + '%' }), h('i', { style: 'width:' + (t.b / max * 100) + '%' }))));
+    });
+    $('vragen').appendChild(kaart);
+  });
+
+  // ---------- 2 overzicht ----------
+  var fil = $('fil'), selects = {};
+  var zoek = h('input', { type: 'search', placeholder: 'naam of woord', oninput: function () { F.zoek = zoek.value.trim().toLowerCase(); toon(); } });
+  fil.appendChild(h('label', null, 'Zoek', zoek));
+  var dimKnoppen = [['', 'Alles'], ['2d', '2D'], ['3d', '3D']].map(function (d) {
+    var b = h('button', { class: 'knop', tekst: d[1], onclick: function () { F.dim = d[0]; toonFilter(); toon(); } }); b._d = d[0]; fil.appendChild(b); return b;
+  });
+  var bronKnoppen = [['', 'Alle bronnen'], ['atlas', 'Atlas'], ['opuscar', 'Lemo-Opuscar']].map(function (d) {
+    var b = h('button', { class: 'knop', tekst: d[1], onclick: function () { F.bron = d[0]; toonFilter(); toon(); } }); b._b = d[0]; fil.appendChild(b); return b;
+  });
+  V.forEach(function (v) {
+    var s = h('select', { onchange: function () { zetFilter(v.id, s.value); } }, h('option', { value: '', tekst: 'alle' }));
+    v.keuzes.forEach(function (k) { s.appendChild(h('option', { value: k.id, tekst: k.label })); });
+    selects[v.id] = s; fil.appendChild(h('label', null, v.titel, s));
+  });
+  fil.appendChild(h('button', { class: 'knop', tekst: 'Wis filters', onclick: function () { F = { zoek: '', dim: '', bron: '', q: {} }; zoek.value = ''; toonFilter(); toon(); } }));
+  var alleOpen = false;
+  fil.appendChild(h('button', { class: 'knop', tekst: 'Alle paspoorten open of dicht', onclick: function () { alleOpen = !alleOpen; document.querySelectorAll('#stijlen details').forEach(function (d) { d.open = alleOpen; }); } }));
+  function toonFilter() {
+    dimKnoppen.forEach(function (b) { b.className = 'knop' + (b._d === F.dim ? ' aan' : ''); });
+    bronKnoppen.forEach(function (b) { b.className = 'knop' + (b._b === F.bron ? ' aan' : ''); });
+    V.forEach(function (v) { selects[v.id].value = F.q[v.id] || ''; selects[v.id].className = F.q[v.id] ? 'aan' : ''; });
+  }
+
+  var kijker = 'IntersectionObserver' in window ? new IntersectionObserver(function (items) {
+    items.forEach(function (it) { if (it.isIntersecting && !it.target.src) { it.target.src = it.target.dataset.src; kijker.unobserve(it.target); } });
+  }, { rootMargin: '500px' }) : null;
+
+  var kaarten = S.map(function (s) {
+    var media;
+    if (s.beeldleeg) media = h('div', { class: 'leeg', tekst: 'Het proefbeeld van deze stijl is helemaal zwart. De stijl moet opnieuw gerenderd worden.' });
+    else { media = h('video', { controls: '', muted: '', playsinline: '', preload: 'metadata', 'data-src': s.video + '#t=' + s.tijd, title: 'Voorbeeld van de maker' }); if (kijker) kijker.observe(media); else media.src = media.dataset.src; }
+    var stalen = h('div', { class: 'stalen', title: 'Kleuren gemeten in het proefbeeld, grootste vlak eerst' });
+    s.kleuren.forEach(function (c) { stalen.appendChild(h('i', { style: 'background:' + c, title: c })); });
+    var det = h('details', null, h('summary', { tekst: 'Paspoort van deze stijl' }));
+    V.forEach(function (v) {
+      var a = s.antwoorden[v.id]; if (!a) return;
+      var chips = h('span');
+      a.forEach(function (k) { chips.appendChild(h('button', { class: 'chip', tekst: LAB[v.id][k], title: 'Toon alle stijlen met deze keuze', onclick: function () { zetFilter(v.id, k, true); } })); });
+      det.appendChild(h('div', { class: 'pr' }, h('span', { tekst: v.titel }), chips,
+        h('button', { class: 'neem', tekst: 'neem over', title: 'Zet dit antwoord in je mix', onclick: function () { neem(v.id, a, s.naam); } })));
+    });
+    if (s.lettertypen.length) det.appendChild(h('p', { class: 'klein', tekst: 'Lettertypen: ' + s.lettertypen.join(', ') + '.' }));
+    if (s.gereedschap.length) det.appendChild(h('p', { class: 'klein', tekst: 'Eigen gereedschap (automatisch geteld): ' + s.gereedschap.join(', ') + '.' }));
+    if (s.grondig) det.appendChild(h('p', { class: 'klein', tekst: 'Van deze stijl is ook de code grondig gelezen.' }));
+    var el = h('article', { class: 'st' }, media, h('div', { class: 'in' },
+      h('h3', null, s.naam, h('span', { class: 'merk ' + (s.dim === '2d' ? 'd2' : 'd3'), tekst: s.dim.toUpperCase() }), h('span', { class: 'merk bo', tekst: s.bron === 'opuscar' ? 'Lemo-Opuscar' : 'atlas' })),
+      h('p', { class: 'klein', style: 'margin-top:2px', tekst: s.familie }), stalen,
+      h('p', { tekst: s.look }), h('p', null, h('b', { tekst: 'Beweging: ' }), s.beweging),
+      h('p', null, h('b', { tekst: s.dim === '2d' ? 'Zo legt het uit: ' : 'Goed voor: ' }), s.uitleg || s.goed), det));
+    $('stijlen').appendChild(el); return { s: s, el: el };
+  });
+  function toon() {
+    var n = 0; kaarten.forEach(function (k) { var p = past(k.s); k.el.style.display = p ? '' : 'none'; if (p) n++; });
+    var delen = []; if (F.dim) delen.push(F.dim.toUpperCase()); if (F.bron) delen.push(F.bron === 'opuscar' ? 'Lemo-Opuscar' : 'atlas');
+    for (var q in F.q) delen.push(VQ[q].titel + ': ' + LAB[q][F.q[q]]);
+    if (F.zoek) delen.push('zoekwoord "' + F.zoek + '"');
+    $('tel').textContent = n + ' van ' + S.length + ' stijlen' + (delen.length ? ' · ' + delen.join(' · ') : '');
+  }
+
+  // ---------- mix ----------
+  var MIX = {}; try { MIX = JSON.parse(localStorage.getItem('stijlpaspoort-mix') || '{}'); } catch (e) { MIX = {}; }
+  function bewaar() { try { localStorage.setItem('stijlpaspoort-mix', JSON.stringify(MIX)); } catch (e) {} }
+  function neem(q, a, naam) { MIX[q] = { a: a, van: naam }; bewaar(); toonMix(); }
+  function mixTekst() {
+    return 'Mijn stijlmix uit het stijlpaspoort:\n' + V.filter(function (v) { return MIX[v.id]; }).map(function (v) {
+      var m = MIX[v.id]; return '- ' + v.titel + ': ' + m.a.map(function (k) { return LAB[v.id][k] || k; }).join(' + ') + ' (zoals ' + m.van + ')';
+    }).join('\n');
+  }
+  function toonMix() {
+    var m = $('mix'), ids = V.filter(function (v) { return MIX[v.id]; }); m.textContent = '';
+    if (!ids.length) { m.style.display = 'none'; return; }
+    m.style.display = 'block'; m.appendChild(h('h3', { tekst: 'Mijn mix (' + ids.length + ' van ' + V.length + ' vragen gekozen)' }));
+    ids.forEach(function (v) {
+      var x = MIX[v.id];
+      m.appendChild(h('span', { class: 'm' }, v.titel + ': ' + x.a.map(function (k) { return LAB[v.id][k] || k; }).join(' + ') + ' (' + x.van + ')',
+        h('button', { title: 'Haal weg', tekst: '×', onclick: function () { delete MIX[v.id]; bewaar(); toonMix(); } })));
+    });
+    var kop = h('button', { class: 'knop', tekst: 'Kopieer voor Claude', onclick: function () {
+      var t = mixTekst(), klaar = function () { kop.textContent = 'Gekopieerd'; setTimeout(function () { kop.textContent = 'Kopieer voor Claude'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(klaar, function () { window.prompt('Kopieer deze tekst:', t); }); else window.prompt('Kopieer deze tekst:', t);
+    } });
+    m.appendChild(h('div', { style: 'margin-top:6px' }, kop, h('button', { class: 'knop', tekst: 'Leeg de mix', onclick: function () { MIX = {}; bewaar(); toonMix(); } })));
+  }
+
+  // ---------- 3 mijnfinn ----------
+  var MF = D.mijnfinn, tel = { vast: 0, aanname: 0, ontbreekt: 0 };
+  MF.antwoorden.forEach(function (r) { tel[r.status]++; });
+  $('mfsub').textContent = MF.soort + ' Van de ' + MF.antwoorden.length + ' vragen staan er ' + tel.vast + ' vast, ' + tel.aanname + ' zijn een aanname en ' + tel.ontbreekt + ' ontbreken. Bronnen: ' + MF.bronnen;
+  MF.beelden.forEach(function (b) { $('mfbeelden').appendChild(h('a', { href: b, target: '_blank' }, h('img', { src: b, alt: 'Stijlbeeld mijnfinn', loading: 'lazy' }))); });
+  MF.kleuren.forEach(function (c) { $('mfstalen').appendChild(h('i', { style: 'background:' + c[0] + ';width:64px;height:34px', title: c[1] + ' ' + c[0] })); });
+  $('mftabel').appendChild(h('tr', null, h('th', { tekst: 'Vraag' }), h('th', { tekst: 'Antwoord voor mijnfinn' }), h('th', { tekst: 'Stand' })));
+  MF.antwoorden.forEach(function (r) {
+    var chips = h('div');
+    r.keuzes.forEach(function (k) { chips.appendChild(h('button', { class: 'chip', tekst: LAB[r.vraag][k], title: 'Toon alle stijlen met deze keuze', onclick: function () { zetFilter(r.vraag, k, true); } })); });
+    $('mftabel').appendChild(h('tr', null, h('td', null, h('b', { tekst: VQ[r.vraag].titel })), h('td', null, chips, r.tekst), h('td', null, h('span', { class: 'stand ' + r.status, tekst: r.status }))));
+  });
+  MF.ontbreekt.forEach(function (o, i) { $('mfmist').appendChild(h('div', { class: 'k' }, h('h3', null, h('span', { class: 'nr', tekst: String(i + 1) }), o[0]), h('p', { style: 'margin:8px 0 0;font-size:16px', tekst: o[1] }))); });
+
+  // ---------- 4 gereedschap ----------
+  [['gedeeld', 'Wat alle stijlen delen'], ['apart', 'Wat elke stijl zelf meebrengt'], ['onzevorm', 'Hoe wij een stijl nu vastleggen (regiemotor)']].forEach(function (g) {
+    var dl = h('dl'); D.gereedschap[g[0]].forEach(function (r) { dl.appendChild(h('dt', { tekst: r[0] })); dl.appendChild(h('dd', { tekst: r[1] })); });
+    $('ger').appendChild(h('div', { class: 'k' }, h('h3', { tekst: g[1] }), dl));
+  });
+
+  // ---------- verantwoording ----------
+  var ver = D.verantwoording, hoe = $('hoe');
+  hoe.appendChild(h('h3', { style: 'color:var(--ink);margin-bottom:8px', tekst: 'Hoe dit gemaakt is' }));
+  hoe.appendChild(h('p', { tekst: 'Grondig gelezen (ook de code): ' + ver.grondig.join(', ') + '.' }));
+  hoe.appendChild(h('p', { tekst: ver.hand })); hoe.appendChild(h('p', { tekst: ver.auto }));
+  if (ver.opuscar) hoe.appendChild(h('p', { tekst: ver.opuscar }));
+  hoe.appendChild(h('p', { tekst: 'De beschrijvingen zijn in eigen woorden naverteld. De namen van de stijlen zijn die van de maker. De gegevens staan in state/stijlpaspoort-data.js en zijn met de hand bij te werken.' }));
+
+  toonFilter(); toon(); toonMix();
+})();
+</script>
+</html>

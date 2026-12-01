@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telefoon-preview shorts</title>
+<!--
+  Short bekijken in een paar telefoonformaten, met een nagebouwde Shorts-laag (knoppen, titel, navigatie).
+  Gebruik: open dit bestand in Chrome, sleep een mp4 op de pagina (of klik "Kies video").
+  Of: telefoon-preview.html?v=../lab/code-animatie/<film>/build/<film>.mp4&titel=Titel%20van%20de%20short
+  De Shorts-laag is bij benadering (gemeten op schermafbeeldingen van de app, nov 2026), geen pixelexacte kopie.
+-->
+<style>
+  :root { --bg:#1b1a18; --ink:#f2ede4; --mut:#a49d91; --red:#d52b1e; --ui:rgba(255,255,255,.92); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 -apple-system, system-ui, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; padding:14px 16px; border-bottom:1px solid #333; position:sticky; top:0; background:var(--bg); z-index:10; }
+  header h1 { font-size:18px; margin:0 8px 0 0; }
+  button, label.knop { background:#2c2a27; color:var(--ink); border:1px solid #4a4640; border-radius:8px; padding:8px 14px; font-size:15px; cursor:pointer; }
+  button:hover, label.knop:hover { border-color:var(--ink); }
+  label { font-size:15px; color:var(--mut); display:flex; align-items:center; gap:6px; }
+  #naam { color:var(--mut); font-size:15px; }
+  #tijd { font-variant-numeric:tabular-nums; min-width:110px; }
+  #balk { flex:1 1 240px; }
+  main { display:flex; flex-wrap:wrap; gap:28px; padding:24px 16px 60px; align-items:flex-start; justify-content:center; }
+  figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  figcaption { font-size:15px; color:var(--mut); text-align:center; }
+  figcaption b { color:var(--ink); font-weight:600; }
+  .houder { position:relative; }
+  .tel { position:absolute; top:0; left:0; transform-origin:0 0; background:#000; border-radius:44px; padding:12px; box-shadow:0 0 0 2px #3a3733, 0 20px 40px rgba(0,0,0,.5); }
+  .tel.se { border-radius:36px; padding:56px 12px; }
+  .scherm { position:relative; overflow:hidden; background:#000; border-radius:34px; }
+  .tel.se .scherm { border-radius:0; }
+  .vid { position:absolute; left:0; top:0; width:100%; overflow:hidden; background:#000; }
+  .vid video { width:100%; height:100%; display:block; object-fit:cover; }
+  body.contain .vid video { object-fit:contain; }
+  .laag { position:absolute; inset:0; pointer-events:none; }
+  body.zonderlaag .laag { display:none; }
+  .status { position:absolute; left:0; right:0; top:0; display:flex; justify-content:space-between; padding:0 26px; align-items:center; color:#fff; font-size:15px; font-weight:600; }
+  .eiland { position:absolute; top:11px; left:50%; width:120px; height:34px; margin-left:-60px; background:#000; border-radius:20px; }
+  .boven { position:absolute; right:12px; display:flex; gap:18px; }
+  .rond { width:26px; height:26px; border-radius:50%; border:2.5px solid var(--ui); }
+  .rechts { position:absolute; right:8px; width:48px; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .knopje { display:flex; flex-direction:column; align-items:center; gap:3px; color:#fff; font-size:12px; font-weight:600; text-shadow:0 1px 2px #000; }
+  .knopje i { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.85); display:block; }
+  .knopje.avatar i { width:34px; height:34px; border-radius:8px; background:#666; border:2px solid #fff; }
+  .onder { position:absolute; left:12px; right:68px; color:#fff; text-shadow:0 1px 2px #000; }
+  .kanaal { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; margin-bottom:8px; }
+  .kanaal i { width:30px; height:30px; border-radius:50%; background:#d9c48a; display:block; }
+  .kanaal span.abo { background:#fff; color:#000; border-radius:16px; padding:4px 12px; font-size:13px; text-shadow:none; }
+  .titel { font-size:14px; line-height:1.3; }
+  .gerelateerd { display:inline-block; margin-top:6px; font-size:13px; background:rgba(255,255,255,.2); border-radius:6px; padding:3px 8px; }
+  .voortgang { position:absolute; left:0; right:0; height:3px; background:rgba(255,255,255,.3); }
+  .voortgang b { display:block; height:100%; width:0; background:var(--red); }
+  .nav { position:absolute; left:0; right:0; bottom:0; background:#0f0f0f; display:flex; justify-content:space-around; align-items:flex-start; padding-top:8px; }
+  .nav i { width:22px; height:22px; border-radius:5px; border:2px solid #ddd; display:block; }
+  .nav i.plus { width:34px; height:26px; border-radius:13px; }
+  .veilig { position:absolute; border:2px dashed #3fd07a; display:none; }
+  body.toonveilig .veilig { display:block; }
+  .leeg { color:var(--mut); padding:60px 16px; text-align:center; font-size:17px; }
+  .leeg.weg { display:none; }
+  .uitleg { max-width:900px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Telefoon-preview</h1>
+  <label class="knop">Kies video<input id="kies" type="file" accept="video/*" hidden></label>
+  <span id="naam">geen video</span>
+  <button id="speel">▶ Afspelen</button>
+  <input id="balk" type="range" min="0" max="1000" value="0">
+  <span id="tijd">0:00.0 / 0:00</span>
+  <label><input type="checkbox" id="laag" checked> Shorts-knoppen</label>
+  <label><input type="checkbox" id="veilig"> Veilige zone</label>
+  <label><input type="checkbox" id="vul" checked> Vullen (bijsnijden)</label>
+  <label>Zoom <input type="range" id="zoom" min="40" max="100" value="70"> <span id="zoomw">70%</span></label>
+</header>
+<div class="leeg" id="leeg">Sleep een mp4 op deze pagina, of klik "Kies video".</div>
+<main id="rij"></main>
+<p class="uitleg">De Shorts-laag is bij benadering nagebouwd. Telefoonmaten in punten (zoals de telefoon ze zelf rekent). "Vullen" laat de video het scherm vullen en snijdt dan iets van de zijkanten af, zoals de app op de meeste telefoons doet; uitgezet zie je de hele video met zwarte randen. De groene stippellijn is het deel van het beeld dat níet onder knoppen, titel of navigatie valt. Geluid speelt alleen op de eerste telefoon.</p>
+
+<script>
+// Telefoons in logische punten. status = hoogte statusbalk, onder = veilige zone onderaan (thuisbalk), se = met thuisknop.
+const TELEFOONS = [
+  { naam:'iPhone SE',          maat:'375 × 667',  b:375, h:667, status:20, onder:0,  se:true },
+  { naam:'iPhone 15',          maat:'393 × 852',  b:393, h:852, status:54, onder:34 },
+  { naam:'iPhone 15 Pro Max',  maat:'430 × 932',  b:430, h:932, status:54, onder:34 },
+  { naam:'Android (Pixel 8)',  maat:'412 × 915',  b:412, h:915, status:32, onder:16 },
+];
+const NAV = 52;
+const TITEL = (new URLSearchParams(location.search).get('titel') || 'What are the 6 Ds? And can you spot them coming?').replace(/[<>&]/g, '');   // titel onder de video, via ?titel=...   // navigatiebalk van de app in punten, boven de thuisbalk
+
+const rij = document.getElementById('rij');
+const videos = [];
+
+function bouw(src) {
+  rij.innerHTML = ''; videos.length = 0;
+  for (const t of TELEFOONS) {
+    const navH = NAV + t.onder;
+    const vidH = t.h - navH;                      // video loopt van boven tot de navigatiebalk
+    const fig = document.createElement('figure');
+    const houder = document.createElement('div'); houder.className = 'houder';
+    const tel = document.createElement('div'); tel.className = 'tel' + (t.se ? ' se' : '');
+    const s = document.createElement('div'); s.className = 'scherm';
+    s.style.width = t.b + 'px'; s.style.height = t.h + 'px';
+    s.innerHTML = `
+      <div class="vid" style="height:${vidH}px"><video src="${src}" playsinline preload="auto"></video></div>
+      <div class="laag">
+        <div class="status" style="height:${t.status}px"><span>17:00</span><span>●●● ▮</span></div>
+        ${t.se ? '' : '<div class="eiland"></div>'}
+        <div class="boven" style="top:${t.status + 8}px"><span class="rond"></span><span class="rond"></span></div>
+        <div class="rechts" style="bottom:${navH + 20}px">
+          <div class="knopje"><i></i>12K</div><div class="knopje"><i></i>Dislike</div>
+          <div class="knopje"><i></i>240</div><div class="knopje"><i></i>Share</div>
+          <div class="knopje"><i></i>Remix</div><div class="knopje avatar"><i></i></div>
+        </div>
+        <div class="onder" style="bottom:${navH + 14}px">
+          <div class="kanaal"><i></i>@MoonshotsExplained <span class="abo">Subscribe</span></div>
+          <div class="titel">${TITEL}</div>
+          <div class="gerelateerd">▶ Related video</div>
+        </div>
+        <div class="voortgang" style="bottom:${navH}px"><b></b></div>
+        <div class="nav" style="height:${navH}px"><i></i><i></i><i class="plus"></i><i></i><i></i></div>
+        <div class="veilig" style="left:12px; right:68px; top:${t.status + 48}px; bottom:${navH + 140}px"></div>
+      </div>`;
+    tel.appendChild(s); houder.appendChild(tel);
+    const cap = document.createElement('figcaption');
+    cap.innerHTML = `<b>${t.naam}</b><br>${t.maat} punten`;
+    fig.appendChild(houder); fig.appendChild(cap); rij.appendChild(fig);
+    const v = s.querySelector('video'); v.muted = videos.length > 0; videos.push(v);
+    fig._tel = tel; fig._houder = houder; fig._t = t;
+  }
+  schaal();
+  videos[0].addEventListener('loadedmetadata', tik);
+  document.getElementById('leeg').classList.add('weg');
+}
+
+function schaal() {
+  const z = +document.getElementById('zoom').value / 100;
+  document.getElementById('zoomw').textContent = Math.round(z * 100) + '%';
+  for (const fig of rij.children) {
+    const t = fig._t, pad = t.se ? [24, 112] : [24, 24];
+    fig._tel.style.transform = `scale(${z})`;
+    fig._houder.style.width = (t.b + pad[0]) * z + 'px';
+    fig._houder.style.height = (t.h + pad[1]) * z + 'px';
+  }
+}
+
+const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}` : '0:00';
+function tik() {
+  const m = videos[0]; if (!m) return;
+  const d = m.duration || 0;
+  document.getElementById('tijd').textContent = `${fmt(m.currentTime)} / ${fmt(d).replace(/\.\d$/, '')}`;
+  if (!sleept) document.getElementById('balk').value = d ? m.currentTime / d * 1000 : 0;
+  for (const v of videos) {
+    if (v !== m && Math.abs(v.currentTime - m.currentTime) > 0.08) v.currentTime = m.currentTime;
+    const b = v.closest('.scherm').querySelector('.voortgang b'); if (b && d) b.style.width = (m.currentTime / d * 100) + '%';
+  }
+  if (!m.paused) requestAnimationFrame(tik);
+}
+
+let sleept = false;
+document.getElementById('speel').onclick = () => {
+  if (!videos.length) return;
+  const knop = document.getElementById('speel');
+  if (videos[0].paused) { videos.forEach(v => v.play()); knop.textContent = '❚❚ Pauze'; requestAnimationFrame(tik); }
+  else { videos.forEach(v => v.pause()); knop.textContent = '▶ Afspelen'; }
+};
+const balk = document.getElementById('balk');
+balk.oninput = () => { sleept = true; if (!videos.length) return; const t = balk.value / 1000 * (videos[0].duration || 0); videos.forEach(v => v.currentTime = t); tik(); };
+balk.onchange = () => { sleept = false; };
+// Loop: de short speelt rond zoals in de app (belangrijk voor de loop-proef).
+document.addEventListener('ended', e => { if (e.target === videos[0]) { videos.forEach(v => { v.currentTime = 0; v.play(); }); requestAnimationFrame(tik); } }, true);
+
+document.getElementById('laag').onchange = e => document.body.classList.toggle('zonderlaag', !e.target.checked);
+document.getElementById('veilig').onchange = e => document.body.classList.toggle('toonveilig', e.target.checked);
+document.getElementById('vul').onchange = e => document.body.classList.toggle('contain', !e.target.checked);
+document.getElementById('zoom').oninput = schaal;
+
+function laad(file) { document.getElementById('naam').textContent = file.name; bouw(URL.createObjectURL(file)); }
+document.getElementById('kies').onchange = e => e.target.files[0] && laad(e.target.files[0]);
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) laad(f); });
+document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('speel').click(); } });
+
+const q = new URLSearchParams(location.search).get('v');
+if (q) {
+  document.getElementById('naam').textContent = q.split('/').pop();
+  // Eén keer inladen als blob: dan kunnen alle telefoons zoeken, ook via een simpele webserver zonder range-verzoeken.
+  if (location.protocol === 'file:') bouw(q);
+  else fetch(q).then(r => r.blob()).then(b => bouw(URL.createObjectURL(b))).catch(() => bouw(q));
+}
+</script>
+</body>
+</html>

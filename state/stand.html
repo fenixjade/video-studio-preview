@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Waar de studio nu staat. Leest stand-data.js (door Claude bijgewerkt). Ook als tabblad in studio.html. -->
+<html lang="nl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stand · video-studio</title>
+<style>
+:root{--bg:#F2EBE7;--ink:#032C35;--mid:#2A5C6A;--acc:#9E4733;--kaart:#fff;--lijn:#d9cfc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 28px 60px}h1{font-size:30px;margin:0 0 2px}.datum{color:var(--mid);font-size:15px;margin:0 0 18px}
+.kern{font-size:21px;line-height:1.45;max-width:60ch;margin:0 0 26px}
+.drie{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:34px}
+.blok{background:var(--kaart);border-radius:12px;padding:18px 20px;box-shadow:0 1px 3px rgba(3,44,53,.1);border-top:5px solid var(--lijn)}.blok.jij{border-top-color:var(--acc)}.blok.nu{border-top-color:#C99A2E}.blok.straks{border-top-color:var(--mid)}
+.blok h2{font-size:17px;margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase}.blok ul{margin:0;padding-left:20px}.blok li{margin:5px 0;font-size:16px}
+h3{font-size:22px;margin:30px 0 12px}.rooster{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.kaart{background:var(--kaart);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(3,44,53,.1)}.kaart h4{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.kaart p{margin:0;font-size:16px}.kaart .geld{margin-top:8px;font-size:15px;color:var(--mid)}
+.st{font-size:14px;font-weight:600;border-radius:999px;padding:2px 12px;white-space:nowrap}.werkt{background:#d6e9dd;color:#1d5235}.proef{background:#f3e3c9;color:#6b4a0d}.loopt{background:#dbe7f3;color:#1f4567}.open{background:#eee3df;color:#6a4a40}.geparkeerd{background:#e4e4e4;color:#4a4a4a}
+.kosten{margin-top:30px;background:var(--kaart);border-left:5px solid var(--acc);padding:14px 18px;border-radius:6px;font-size:16px;max-width:80ch}
+</style>
+<main id="m"></main>
+<script src="stand-data.js"></script>
+<script>
+const S = window.STAND, el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }, m = document.getElementById('m');
+const WOORD = { werkt: 'werkt', proef: 'eerste proef', loopt: 'wordt gemaakt', open: 'nog niet', geparkeerd: 'geparkeerd' };
+m.append(el('h1', '', 'Waar de studio nu staat'), el('p', 'datum', 'Bijgewerkt: ' + S.bijgewerkt), el('p', 'kern', S.kern));
+const drie = el('div', 'drie'); [['Wacht op jou', 'jij', S.wacht], ['Loopt nu', 'nu', S.loopt], ['Volgende stappen', 'straks', S.volgende]].forEach(([k, c, lijst]) => { const b = el('div', 'blok ' + c); b.append(el('h2', '', k)); const ul = el('ul'); lijst.forEach((x) => ul.append(el('li', '', x))); b.append(ul); drie.append(b); }); m.append(drie);
+S.groepen.forEach((g) => { m.append(el('h3', '', g.naam)); const r = el('div', 'rooster'); g.items.forEach((i) => { const k = el('div', 'kaart'), h = el('h4'); h.append(el('span', '', i.naam), el('span', 'st ' + i.status, WOORD[i.status] || i.status)); k.append(h, el('p', '', i.tekst)); if (i.kosten) k.append(el('p', 'geld', 'Kosten: ' + i.kosten)); r.append(k); }); m.append(r); });
+m.append(el('p', 'kosten', S.kosten));
+</script></html>
