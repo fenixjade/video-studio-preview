@@ -210,7 +210,7 @@ if (q) {
 // Thumbnails onder de telefoons: ?thumb=a.png,b.png (label = bestandsnaam zonder pad en extensie)
 const TH = (new URLSearchParams(location.search).get('thumb') || '').split(',').filter(Boolean);
 if (TH.length) { document.getElementById('duim').classList.add('aan');
-  const naam = p => p.split('/').pop().replace(/\.[a-z]+$/i, '').replace(/^.*thumb-/, 'Optie ').replace(/[<>&"]/g, '');
+  const naam = p => p.split('/').pop().split('?')[0].replace(/\.[a-z]+$/i, '').replace(/^.*thumb-/, 'Optie ').replace(/[<>&"]/g, '');
   document.getElementById('duimrij').innerHTML = TH.map(p => `<div><h3>${naam(p)}</h3><img class="groot" src="${p.replace(/"/g, '')}"></div>`).join(''); }  // versions side by side, no phone (Phuong 1 Dec)
 </script>
 </body>
