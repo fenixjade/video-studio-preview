@@ -21,7 +21,7 @@ const TABS = [
   { id: 'regie', naam: 'Regie', pad: 'lab/code-animatie/regie/regie.html?video=dag1&stijl=bauhaus', uitleg: 'Het regiescript per shot, met voorvertoning' },
   { id: 'stijlen', naam: 'Stijlen', pad: 'state/stijlen.html', uitleg: 'Alle stijlen die de studio kan tekenen' },
   { id: 'stijlpaspoort', naam: 'Stijlpaspoort', pad: 'state/stijlpaspoort.html', uitleg: 'Waaruit een stijl bestaat, en de bouwstenen voor eigen stijlen' },
-  { id: 'telefoon', naam: 'Telefoontest', pad: 'tools/telefoon-preview.html', uitleg: 'Een short bekijken op vier telefoons, met de Shorts-knoppen erover' },
+  { id: 'telefoon', naam: 'Telefoontest', pad: 'tools/telefoon-preview.html?v=../media/sixds-1080.mp4', uitleg: 'Een short bekijken op vier telefoons, met de Shorts-knoppen erover' },
 ];
 const nav = document.querySelector('nav'), blad = document.getElementById('blad'), uitleg = document.getElementById('uitleg'), knoppen = {};
 const kies = (id) => { const t = TABS.find((x) => x.id === id) || TABS[0]; if (blad.dataset.id !== t.id) { blad.src = t.pad; blad.dataset.id = t.id; }
