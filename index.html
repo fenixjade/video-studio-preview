@@ -24,6 +24,7 @@ const TABS = [
   { id: 'stijlkaart', naam: 'Stijlkaart', pad: 'stijlkaart/index.html', uitleg: 'Het stijlmenu voor de shorts: per onderdeel de opties, met fragmenten uit Dyson, First principles en LEV' },
   { id: 'telefoon', naam: 'Telefoontest', pad: 'tools/telefoon-preview.html?titel=What%20is%20Longevity%20Escape%20Velocity%3F%20And%20could%20we%20live%20forever%3F&v=../media/lev-v17.mp4&thumb=../media/lev-v17-lev-thumb-C.png?t=1796157548', uitleg: 'Een short bekijken op vier telefoons, met de Shorts-knoppen erover' },
   { id: 'doornroosje', naam: 'Doornroosje', pad: 'media/sleeping-beauty-long-v12.mp4', uitleg: 'Sleeping Beauty, de lange versie v12 (9:07)' },
+  { id: '3pigs', naam: '3 Pigs', pad: 'media/three-little-pigs-review-v3.mp4', uitleg: 'The Three Little Pigs, review v3 (9:25)' },
 ];
 const nav = document.querySelector('nav'), blad = document.getElementById('blad'), uitleg = document.getElementById('uitleg'), knoppen = {};
 const kies = (id) => { const t = TABS.find((x) => x.id === id) || TABS[0]; if (blad.dataset.id !== t.id) { blad.src = t.pad; blad.dataset.id = t.id; }
